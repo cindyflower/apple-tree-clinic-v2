@@ -328,6 +328,7 @@ export const SURGERY_HERO = {
 
 /** 雷射電音波各療程詳情頁 Hero 橫幅，檔名與療程一致（非 _cover 版） */
 export const LASER_HERO = {
+  "picosure-755": img(F.laser, "755皮秒蜂巢雷射.jpg"),
   "thermage-flx": img(F.laser, "海芙電波.jpg"),
   "ulthera-2": img(F.laser, "美國極線音波2.0.jpg"),
   "thermage-phoenix": img(F.laser, "鳳凰電波.jpg"),

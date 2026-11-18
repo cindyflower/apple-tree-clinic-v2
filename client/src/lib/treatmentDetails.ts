@@ -66,7 +66,7 @@ export const TREATMENT_DETAILS: TreatmentDetail[] = [
     title: "PicoSure 755 皮秒蜂巢雷射",
     subtitle: "24小時亮白有感・膠原蛋白新生",
     category: "雷射電音波",
-    heroImage: IMAGES.heroBanner,
+    heroImage: LASER_HERO["picosure-755"],
     hotLabel: "2026 熱搜 #1",
     metaTitle: "皮秒蜂巢雷射｜PicoSure 755 皮秒雷射推薦｜蘋果樹醫美",
     metaDescription: "PicoSure 755 皮秒蜂巢雷射，24小時亮白有感，精準擊碎色素，刺激膠原蛋白新生。蘋果樹醫學總院提供原廠認證醫師操作，恢復期僅1-3天。",
