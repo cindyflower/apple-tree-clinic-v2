@@ -8,142 +8,30 @@
  * - Article (per case page)
  */
 
-import { LINE_BY_APPLE } from "@/lib/constants";
 import { IMAGES } from "@/lib/imageAssets";
-import { absoluteAssetUrl, absoluteSiteUrl } from "@/lib/siteUrl";
+import { absoluteAssetUrl, absoluteSiteUrl, getSiteBase, getSiteOrigin } from "@/lib/siteUrl";
+import { buildRouteJsonLd } from "@/lib/structuredData";
 
-interface ClinicLocation {
-  name: string;
-  address: string;
-  phone: string;
-  geo: { lat: number; lng: number };
+function schemaContext() {
+  const siteBase = getSiteBase();
+  const origin = getSiteOrigin();
+  const basePath = siteBase.startsWith(origin) ? siteBase.slice(origin.length) : "";
+  return { siteBase, basePath };
 }
 
-const CLINIC_LOCATIONS: ClinicLocation[] = [
-  {
-    name: "蘋果樹醫美 南京旗艦院所",
-    address: "台北市松山區南京東路三段309號3樓",
-    phone: "+886-2-2716-3535",
-    geo: { lat: 25.0519, lng: 121.5467 },
-  },
-  {
-    name: "蘋果樹醫美 北大診所",
-    address: "新北市三峽區大德路127號2樓",
-    phone: "+886-2-2674-1272",
-    geo: { lat: 24.9472, lng: 121.3725 },
-  },
-];
-
-// Homepage schema: MedicalBusiness + LocalBusiness + FAQPage
-export function HomepageSchema() {
-  const medicalBusiness = {
-    "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
-    name: "蘋果樹醫美診所 Dr. Appletree",
-    alternateName: "Dr. Appletree Medical Aesthetics",
-    url: absoluteSiteUrl("/"),
-    logo: absoluteAssetUrl(IMAGES.logoGreen),
-    image: absoluteAssetUrl(IMAGES.hero),
-    description:
-      "蘋果樹醫美診所提供皮秒雷射、音波拉提、電波拉提、玻尿酸微整、肉毒桿菌、膠原再生、整型外科等專業醫美療程。以醫療專業與科技檢測，陪你建立更自然、更長期的美麗管理方式。",
-    telephone: "+886-2-2716-3535",
-    priceRange: "$$",
-    currenciesAccepted: "TWD",
-    paymentAccepted: "Cash, Credit Card",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "12:00",
-        closes: "21:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "10:00",
-        closes: "18:00",
-      },
-    ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "南京東路三段309號3樓",
-      addressLocality: "松山區",
-      addressRegion: "台北市",
-      postalCode: "105",
-      addressCountry: "TW",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 25.0519,
-      longitude: 121.5467,
-    },
-    sameAs: [
-      "https://www.facebook.com/drappletree",
-      "https://www.instagram.com/drappletree",
-      "https://www.youtube.com/channel/UCAWWtXWgdE9ltkJH_cPWvow",
-      LINE_BY_APPLE.nanjing.lineUrl,
-      LINE_BY_APPLE.beida.lineUrl,
-    ],
-    medicalSpecialty: [
-      "Dermatology",
-      "PlasticSurgery",
-    ],
-    availableService: [
-      { "@type": "MedicalProcedure", name: "皮秒蜂巢雷射", procedureType: "NonInvasive" },
-      { "@type": "MedicalProcedure", name: "音波拉提", procedureType: "NonInvasive" },
-      { "@type": "MedicalProcedure", name: "電波拉提 Thermage FLX", procedureType: "NonInvasive" },
-      { "@type": "MedicalProcedure", name: "玻尿酸微整注射", procedureType: "NonInvasive" },
-      { "@type": "MedicalProcedure", name: "肉毒桿菌素注射", procedureType: "NonInvasive" },
-      { "@type": "MedicalProcedure", name: "膠原蛋白再生", procedureType: "NonInvasive" },
-      { "@type": "MedicalProcedure", name: "雙眼皮手術", procedureType: "Surgical" },
-      { "@type": "MedicalProcedure", name: "隆鼻手術", procedureType: "Surgical" },
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      reviewCount: "326",
-      bestRating: "5",
-    },
-  };
-
-  const localBusinesses = CLINIC_LOCATIONS.map((loc) => ({
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    name: loc.name,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: loc.address.replace(/.*市|.*區/, ""),
-      addressLocality: loc.address.match(/.*?區/)?.[0] || "",
-      addressRegion: loc.address.match(/.*?市/)?.[0] || "",
-      addressCountry: "TW",
-    },
-    telephone: loc.phone,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: loc.geo.lat,
-      longitude: loc.geo.lng,
-    },
-    parentOrganization: {
-      "@type": "MedicalBusiness",
-      name: "蘋果樹醫美診所 Dr. Appletree",
-    },
-  }));
-
+export function JsonLd({ path }: { path: string }) {
+  const data = buildRouteJsonLd(path, schemaContext());
+  if (!data) return null;
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(medicalBusiness) }}
-      />
-      {localBusinesses.map((lb, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(lb) }}
-        />
-      ))}
-    </>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
   );
+}
+
+export function HomepageSchema() {
+  return <JsonLd path="/" />;
 }
 
 // FAQ schema for homepage FAQ section

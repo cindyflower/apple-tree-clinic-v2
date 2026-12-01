@@ -178,9 +178,12 @@ export default function Footer() {
             <div className="space-y-6">
               {FOOTER_LOCATIONS.map((loc) => (
                 <div key={loc.name}>
-                  <div className="text-[0.85rem] font-body font-medium text-white/55 mb-2">
+                  <InternalLink
+                    href={loc.name.includes("南京") ? "/clinic/nanjing" : "/clinic/beida"}
+                    className="block text-[0.85rem] font-body font-medium text-white/55 mb-2 hover:text-sage-light transition-colors duration-300"
+                  >
                     {loc.name}
-                  </div>
+                  </InternalLink>
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}`}
                     target="_blank"

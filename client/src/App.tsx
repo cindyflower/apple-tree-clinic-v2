@@ -18,6 +18,7 @@ const FaceTest = lazyWithRetry(() => import("./pages/FaceTest"));
 const FaceResult = lazyWithRetry(() => import("./pages/FaceResult"));
 const XuyanAI = lazyWithRetry(() => import("./pages/XuyanAI"));
 const NotFound = lazyWithRetry(() => import("@/pages/NotFound"));
+const ClinicPage = lazyWithRetry(() => import("./pages/ClinicPage"));
 
 /**
  * Ad-friendly paths like /contact render Home and normalize the URL to /#contact.
@@ -43,6 +44,8 @@ function AppRoutes() {
         <Route path={"/treatment/:slug"} component={TreatmentDetail} />
         <Route path={"/case/:slug"} component={CaseDetail} />
         <Route path={"/doctor/:slug"} component={DoctorDetail} />
+        <Route path={"/clinic"} component={ClinicPage} />
+        <Route path={"/clinic/:slug"} component={ClinicPage} />
         <Route path={"/404"} component={NotFound} />
         <Route path={"*"} component={NotFound} />
       </Switch>

@@ -1,36 +1,63 @@
-# ============================================================
-# Cloudflare Pages — Redirects & Rewrites
-# https://developers.cloudflare.com/pages/configuration/redirects/
-# Rules are processed top-to-bottom; first match wins.
-# ============================================================
+# Legacy WordPress URLs. Generated from shared/legacyRedirects.mjs.
+# First match wins. Specific 301s are listed before prefix 404s.
+# Cloudflare Pages cannot send 410; unmatched legacy URLs are a real 404.
+# Do not add `/* /index.html 200` — that turns unknown URLs into the homepage.
 
-# --- Block WordPress zombie paths (301 to homepage) ---
-# Bots still hitting old WP endpoints; redirect to homepage rather than
-# serving the SPA shell (reduces bot crawl budget waste).
-/wp-login.php  /  301
-/wp-admin  /  301
-/wp-admin/*  /  301
-/wp-content/*  /  301
-/wp-includes/*  /  301
-/wp-cron.php  /  301
-/xmlrpc.php  /  301
-/wp-json/*  /  301
-/wp-config.php  /  301
-/wp-signup.php  /  301
-/wp-trackback.php  /  301
-/wp-comments-post.php  /  301
-/.env  /  301
-/readme.html  /  301
-/license.txt  /  301
+/service/micro/1920 /treatment/ulthera-2/ 301
+/service/micro/1920/ /treatment/ulthera-2/ 301
+/service/8704 /treatment/liftera-v/ 301
+/service/8704/ /treatment/liftera-v/ 301
+/applenews/6318 /treatment/haifu-ultrasound/ 301
+/applenews/6318/ /treatment/haifu-ultrasound/ 301
+/applenews/news/15399 /treatment/z-wave-lifting/ 301
+/applenews/news/15399/ /treatment/z-wave-lifting/ 301
+/applenews/news/7808 /treatment/picosure-755/ 301
+/applenews/news/7808/ /treatment/picosure-755/ 301
+/doctor_team/doctor_article/8845 /doctors/ 301
+/doctor_team/doctor_article/8845/ /doctors/ 301
+/category/doctor_team /doctors/ 301
+/category/doctor_team/ /doctors/ 301
+/category/location /clinic/ 301
+/category/location/ /clinic/ 301
+/onlineconsultation/telemedicine/7551 /clinic/beida/ 301
+/onlineconsultation/telemedicine/7551/ /clinic/beida/ 301
 
-# --- Old WordPress category/tag/feed patterns ---
-/category/*  /  301
-/tag/*  /  301
-/feed  /  301
-/feed/*  /  301
-/author/*  /  301
-/page/*  /  301
-/archives/*  /  301
+/applenews /404.html 404
+/applenews/* /404.html 404
+/service /404.html 404
+/service/* /404.html 404
+/doctor_team /404.html 404
+/doctor_team/* /404.html 404
+/onlineconsultation /404.html 404
+/onlineconsultation/* /404.html 404
+/wp-admin /404.html 404
+/wp-admin/* /404.html 404
+/wp-content /404.html 404
+/wp-content/* /404.html 404
+/wp-includes /404.html 404
+/wp-includes/* /404.html 404
+/wp-json /404.html 404
+/wp-json/* /404.html 404
+/category /404.html 404
+/category/* /404.html 404
+/tag /404.html 404
+/tag/* /404.html 404
+/author /404.html 404
+/author/* /404.html 404
+/feed /404.html 404
+/feed/* /404.html 404
+/page /404.html 404
+/page/* /404.html 404
+/archives /404.html 404
+/archives/* /404.html 404
+/xmlrpc.php /404.html 404
+/wp-login.php /404.html 404
+/wp-cron.php /404.html 404
+/wp-config.php /404.html 404
+/wp-signup.php /404.html 404
+/wp-trackback.php /404.html 404
+/wp-comments-post.php /404.html 404
+/readme.html /404.html 404
+/license.txt /404.html 404
+/.env /404.html 404
 
-# --- SPA Catch-all: serve index.html for all client-side routes ---
-/*  /index.html  200

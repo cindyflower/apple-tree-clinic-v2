@@ -23,12 +23,26 @@ export function getSiteBase(): string {
   return `${getSiteOrigin()}${basePath}`;
 }
 
-/** Absolute public URL for a site route, e.g. `/face-test`. */
+/**
+ * Absolute public URL for a site route.
+ * Directory routes use a trailing slash so the canonical matches Cloudflare's
+ * 308 from `/doctor/slug` to `/doctor/slug/`. Files such as `/sitemap.xml` do not.
+ */
 export function absoluteSiteUrl(route: string): string {
   const siteBase = getSiteBase();
   if (route === "/" || route === "") return `${siteBase}/`;
-  const normalized = route.startsWith("/") ? route : `/${route}`;
-  return `${siteBase}${normalized}`;
+  const hashAt = route.indexOf("#");
+  const queryAt = route.indexOf("?");
+  let cut = route.length;
+  if (hashAt >= 0) cut = Math.min(cut, hashAt);
+  if (queryAt >= 0) cut = Math.min(cut, queryAt);
+  const suffix = route.slice(cut);
+  let path = route.slice(0, cut);
+  if (!path.startsWith("/")) path = `/${path}`;
+  path = path.replace(/\/+$/, "");
+  if (!path) return `${siteBase}/${suffix}`;
+  const isFile = /\.[a-z0-9]+$/i.test(path);
+  return `${siteBase}${path}${isFile ? "" : "/"}${suffix}`;
 }
 
 /** Strip Vite base prefix from pathname for canonical route segment. */

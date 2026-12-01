@@ -1,6 +1,8 @@
 // ─── 蘋果樹 Dr. Appletree ─── Liquid Luxe Design System
 // Brand: 內在健康、外在美麗
 
+import { BEIDA_HOURS_TEXT, NANJING_HOURS_TEXT } from "./clinicFacts";
+
 /** 兩顆蘋果 — 院區 LINE 入口（南京／北大分開） */
 export const LINE_BY_APPLE = {
   nanjing: {
@@ -16,7 +18,7 @@ export const LINE_BY_APPLE = {
 export const BRAND = {
   name: "蘋果樹 Dr. Appletree",
   nameEn: "Dr. Appletree",
-  legalName: "蘋果樹醫美診所", // 正式登記名稱，用於 Schema/頁尾/地址
+  legalName: "蘋果樹醫美診所", // 網站既有名稱。TODO(owner): 衛福部登記名稱尚未確認。
   tagline: "美麗，是一種管理",
   subtitle: "健康美麗管理品牌",
   phone: "(02) 2716-3535",
@@ -26,23 +28,14 @@ export const BRAND = {
   address: "台北市松山區南京東路三段309號3樓",
   email: "info@drappletree.com.tw",
   website: "https://www.drappletree.com.tw",
-  hours: `週二～週五｜12:00-21:00
-週六｜10:00-18:00
-週日、週一｜固定休診`,
+  hours: NANJING_HOURS_TEXT,
 };
 
-/** 北大院區共用營業時間（北大診所、北大醫美） */
-const BEIDA_HOURS = `週二｜14:30–17:30, 18:00–21:00
-週三｜09:00–17:00
-週四｜09:00–12:00, 14:30–17:30, 18:00–21:00
-週五｜14:30–17:30, 18:00–21:00
-週六｜09:00–12:00
-週日、週一｜固定休診`;
+/** 北大院區共用營業時間（北大診所、北大醫美）。TODO(owner): 尚未確認，沿用原時段。 */
+const BEIDA_HOURS = BEIDA_HOURS_TEXT;
 
-/** 南京旗艦院所營業時間 */
-const NANJING_HOURS = `週二～週五｜12:00-21:00
-週六｜10:00-18:00
-週日、週一｜固定休診`;
+/** 南京旗艦院所營業時間（2026-12-02 院方確認） */
+const NANJING_HOURS = NANJING_HOURS_TEXT;
 
 export const LOCATIONS = [
   {
