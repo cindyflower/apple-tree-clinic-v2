@@ -199,6 +199,7 @@ export const DOCTORS: DoctorProfile[] = [
     title: "北大診所院長",
     credentials: ["台大醫學系", "長庚醫院", "耳鼻喉科專科"],
     image: doctorImg("江得信 醫師", ""),
+    slug: "jiang-dexin",
   },
   {
     name: "林錦生 醫師",
@@ -206,6 +207,7 @@ export const DOCTORS: DoctorProfile[] = [
     title: "主治醫師",
     credentials: ["金線獎百大線雕名醫", "海芙音波原廠認證", "鳳凰電波原廠認證"],
     image: doctorImg("林錦生 醫師", ""),
+    slug: "lin-jinsheng",
   },
   {
     name: "李俊豪 醫師",
@@ -213,6 +215,7 @@ export const DOCTORS: DoctorProfile[] = [
     title: "南京旗艦主治醫師",
     credentials: ["台大醫學系", "Picosure 755 蜂巢皮秒認證", "玻尿酸・肉毒原廠認證"],
     image: doctorImg("李俊豪 醫師", ""),
+    slug: "li-junhao",
   },
   {
     name: "吳其穎 醫師",
@@ -220,12 +223,14 @@ export const DOCTORS: DoctorProfile[] = [
     title: "北大分院主治醫師",
     credentials: ["台大醫學系", "醫療暢銷書作家", "美國醫師認證 ECFMG"],
     image: doctorImg("吳其穎 醫師", ""),
+    slug: "wu-qiying",
   },
   {
     name: "劉佳政 醫師",
     title: "南京旗艦主治醫師",
     credentials: ["陽明大學醫學系", "台北榮總外科", "整外手術專長"],
     image: doctorImg("劉佳政 醫師", ""),
+    slug: "liu-jiazheng",
   },
   {
     name: "陳韜名 醫師",
@@ -233,12 +238,14 @@ export const DOCTORS: DoctorProfile[] = [
     subtitle: "台灣輔助醫學會理事長",
     credentials: ["中西醫雙執照", "快樂門診", "情緒切片分析"],
     image: doctorImg("陳韜名 醫師", ""),
+    slug: "chen-taoming",
   },
   {
     name: "林漢文 醫師",
     title: "南京旗艦主治醫師",
     credentials: ["婦產科專科", "微整型美容專長", "雷射醫學會會員"],
     image: doctorImg("林漢文 醫師", ""),
+    slug: "lin-hanwen",
   },
   {
     name: "林耿賢 醫師",
@@ -249,12 +256,14 @@ export const DOCTORS: DoctorProfile[] = [
       "Botox® 原廠注射認證醫師",
     ],
     image: doctorImg("林耿賢 醫師", ""),
+    slug: "lin-gengxian",
   },
   {
     name: "陳君琳 醫師",
     title: "南京旗艦主治醫師",
     credentials: ["馬偕醫院", "薇薇電波認證醫師", "女性私密治療專長"],
     image: doctorImg("陳君琳 醫師", ""),
+    slug: "chen-junlin",
   },
 ];
 

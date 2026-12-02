@@ -4,17 +4,21 @@ export interface DoctorDetail {
   slug: string;
   name: string;
   title: string;
-  subtitle: string;
-  specialty: string;
+  alias?: string;
+  subtitle?: string;
+  /** Only when the site already names a 專科. */
+  specialty?: string;
+  /** Clinic named on the team card. Omitted when the card does not say. */
+  clinicSlug?: "nanjing" | "beida";
   image: string;
   credentials: string[];
-  specialties: string[];
-  articleText: string;
+  specialties?: string[];
+  articleText?: string;
   metaTitle: string;
   metaDescription: string;
 }
 
-const DOCTOR_DETAILS: DoctorDetail[] = [
+export const DOCTOR_DETAILS: DoctorDetail[] = [
   {
     slug: "meng-xiangyue",
     name: "孟祥越 院長",
@@ -40,7 +44,110 @@ const DOCTOR_DETAILS: DoctorDetail[] = [
     metaDescription:
       "孟祥越院長 — 蘋果樹醫學總院總院長。國防醫學院醫學系、杜蘭大學醫管碩士，曾任國軍總醫院院長與軍醫局副局長，專長生髮醫學與整體醫學規劃。",
   },
+  {
+    slug: "jiang-dexin",
+    name: "江得信 醫師",
+    title: "北大診所院長",
+    specialty: "耳鼻喉科專科",
+    clinicSlug: "beida",
+    image: img(F.doctors, "2.醫師_江得信.jpg"),
+    credentials: ["台大醫學系", "長庚醫院", "耳鼻喉科專科"],
+    metaTitle: "江得信 醫師｜北大診所院長｜蘋果樹醫美",
+    metaDescription: "江得信 醫師，北大診所院長。台大醫學系、長庚醫院、耳鼻喉科專科。",
+  },
+  {
+    slug: "lin-jinsheng",
+    name: "林錦生 醫師",
+    alias: "傑生醫師",
+    title: "主治醫師",
+    image: img(F.doctors, "3.醫師_林錦生.jpg"),
+    credentials: ["金線獎百大線雕名醫", "海芙音波原廠認證", "鳳凰電波原廠認證"],
+    metaTitle: "林錦生 醫師（傑生醫師）｜主治醫師｜蘋果樹醫美",
+    metaDescription: "林錦生 醫師（傑生醫師），主治醫師。金線獎百大線雕名醫、海芙音波原廠認證、鳳凰電波原廠認證。",
+  },
+  {
+    slug: "li-junhao",
+    name: "李俊豪 醫師",
+    alias: "馬克醫師",
+    title: "南京旗艦主治醫師",
+    clinicSlug: "nanjing",
+    image: img(F.doctors, "4.醫師_李俊豪.jpg"),
+    credentials: ["台大醫學系", "Picosure 755 蜂巢皮秒認證", "玻尿酸・肉毒原廠認證"],
+    metaTitle: "李俊豪 醫師（馬克醫師）｜南京旗艦主治醫師｜蘋果樹醫美",
+    metaDescription: "李俊豪 醫師（馬克醫師），南京旗艦主治醫師。台大醫學系、Picosure 755 蜂巢皮秒認證、玻尿酸・肉毒原廠認證。",
+  },
+  {
+    slug: "wu-qiying",
+    name: "吳其穎 醫師",
+    alias: "蒼藍鴿",
+    title: "北大分院主治醫師",
+    clinicSlug: "beida",
+    image: img(F.doctors, "5.醫師_吳其穎.jpg"),
+    credentials: ["台大醫學系", "醫療暢銷書作家", "美國醫師認證 ECFMG"],
+    metaTitle: "吳其穎 醫師（蒼藍鴿）｜北大分院主治醫師｜蘋果樹醫美",
+    metaDescription: "吳其穎 醫師（蒼藍鴿），北大分院主治醫師。台大醫學系、醫療暢銷書作家、美國醫師認證 ECFMG。",
+  },
+  {
+    slug: "liu-jiazheng",
+    name: "劉佳政 醫師",
+    title: "南京旗艦主治醫師",
+    clinicSlug: "nanjing",
+    image: img(F.doctors, "6.醫師_劉佳政.jpg"),
+    credentials: ["陽明大學醫學系", "台北榮總外科", "整外手術專長"],
+    metaTitle: "劉佳政 醫師｜南京旗艦主治醫師｜蘋果樹醫美",
+    metaDescription: "劉佳政 醫師，南京旗艦主治醫師。陽明大學醫學系、台北榮總外科、整外手術專長。",
+  },
+  {
+    slug: "chen-taoming",
+    name: "陳韜名 醫師",
+    title: "南京旗艦主治醫師",
+    subtitle: "台灣輔助醫學會理事長",
+    clinicSlug: "nanjing",
+    image: img(F.doctors, "7.醫師_陳韜名.jpg"),
+    credentials: ["中西醫雙執照", "快樂門診", "情緒切片分析"],
+    metaTitle: "陳韜名 醫師｜南京旗艦主治醫師｜蘋果樹醫美",
+    metaDescription: "陳韜名 醫師，南京旗艦主治醫師，台灣輔助醫學會理事長。中西醫雙執照、快樂門診、情緒切片分析。",
+  },
+  {
+    slug: "lin-hanwen",
+    name: "林漢文 醫師",
+    title: "南京旗艦主治醫師",
+    specialty: "婦產科專科",
+    clinicSlug: "nanjing",
+    image: img(F.doctors, "8.醫師_林漢文.jpg"),
+    credentials: ["婦產科專科", "微整型美容專長", "雷射醫學會會員"],
+    metaTitle: "林漢文 醫師｜南京旗艦主治醫師｜蘋果樹醫美",
+    metaDescription: "林漢文 醫師，南京旗艦主治醫師。婦產科專科、微整型美容專長、雷射醫學會會員。",
+  },
+  {
+    slug: "lin-gengxian",
+    name: "林耿賢 醫師",
+    title: "主治醫師",
+    image: img(F.doctors, "10.醫師_林耿賢.jpg"),
+    credentials: [
+      "澳洲昆士蘭大學 醫學碩士",
+      "加拿大多倫多大學 人類生物與基因學",
+      "Botox® 原廠注射認證醫師",
+    ],
+    metaTitle: "林耿賢 醫師｜主治醫師｜蘋果樹醫美",
+    metaDescription:
+      "林耿賢 醫師，主治醫師。澳洲昆士蘭大學 醫學碩士、加拿大多倫多大學 人類生物與基因學、Botox® 原廠注射認證醫師。",
+  },
+  {
+    slug: "chen-junlin",
+    name: "陳君琳 醫師",
+    title: "南京旗艦主治醫師",
+    clinicSlug: "nanjing",
+    image: img(F.doctors, "9.醫師_陳君琳.jpg"),
+    credentials: ["馬偕醫院", "薇薇電波認證醫師", "女性私密治療專長"],
+    metaTitle: "陳君琳 醫師｜南京旗艦主治醫師｜蘋果樹醫美",
+    metaDescription: "陳君琳 醫師，南京旗艦主治醫師。馬偕醫院、薇薇電波認證醫師、女性私密治療專長。",
+  },
 ];
+
+export function getDoctorsByClinic(clinic: "nanjing" | "beida"): DoctorDetail[] {
+  return DOCTOR_DETAILS.filter((doctor) => doctor.clinicSlug === clinic);
+}
 
 export function getDoctorBySlug(slug: string): DoctorDetail | undefined {
   const normalized = slug.replace(/\/+$/, "").trim();

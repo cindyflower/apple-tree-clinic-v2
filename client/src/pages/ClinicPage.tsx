@@ -2,6 +2,7 @@ import { InternalLink } from "@/components/InternalLink";
 import { JsonLd } from "@/components/SchemaOrg";
 import { useSEO } from "@/hooks/useSEO";
 import { BEIDA_AESTHETIC, BEIDA_CLINIC, NANJING_CLINIC, type ClinicFact } from "@/lib/clinicFacts";
+import { getDoctorsByClinic } from "@/lib/doctorDetails";
 import { BRAND, LINE_BY_APPLE } from "@/lib/constants";
 import { ArrowLeft, Clock, MapPin, Phone } from "lucide-react";
 import { useParams } from "wouter";
@@ -18,6 +19,26 @@ const PAGES: Record<string, { title: string; description: string; clinics: Clini
     clinics: [BEIDA_CLINIC, BEIDA_AESTHETIC],
   },
 };
+
+function ClinicDoctors({ clinic }: { clinic: "nanjing" | "beida" }) {
+  const doctors = getDoctorsByClinic(clinic);
+  if (doctors.length === 0) return null;
+  return (
+    <section className="mt-10">
+      <h2 className="font-heading text-xl text-ink mb-4">醫師</h2>
+      <ul className="space-y-2">
+        {doctors.map((doctor) => (
+          <li key={doctor.slug}>
+            <InternalLink href={`/doctor/${doctor.slug}`} className="font-body text-botanical hover:underline">
+              {doctor.alias ? `${doctor.name}（${doctor.alias}）` : doctor.name}
+            </InternalLink>
+            <span className="font-body text-ink/55"> {doctor.title}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function ClinicCard({ clinic }: { clinic: ClinicFact }) {
   const line = clinic.slug === "nanjing" ? LINE_BY_APPLE.nanjing : LINE_BY_APPLE.beida;
@@ -114,6 +135,7 @@ export default function ClinicPage() {
                 <ClinicCard key={clinic.fragment} clinic={clinic} />
               ))}
             </div>
+            <ClinicDoctors clinic={slug === "nanjing" ? "nanjing" : "beida"} />
           </>
         )}
       </main>
