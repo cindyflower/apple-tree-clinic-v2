@@ -70,15 +70,22 @@ function caseMainImagePath(root, basePath, slug) {
 function parseTreatmentRoutes(root, images) {
   const text = fs.readFileSync(path.join(root, "client/src/lib/treatmentDetails.ts"), "utf8");
   const routes = [];
+  // Stop at the next treatment object. A cross-object search attached Z音波's
+  // meta title to /treatment/picosure-755 because that page's hero image is not IMAGES.*.
+  const re = /slug: "([^"]+)"([\s\S]*?)(?=\n    slug: "|\n\];)/g;
 
-  for (const match of text.matchAll(
-    /slug: "([^"]+)"[\s\S]*?heroImage: IMAGES\.(\w+)[\s\S]*?metaTitle: "([^"]+)"[\s\S]*?metaDescription: "([^"]+)"/g
-  )) {
+  for (const match of text.matchAll(re)) {
+    const slug = match[1];
+    const block = match[2];
+    const title = block.match(/metaTitle: "([^"]+)"/)?.[1];
+    const description = block.match(/metaDescription:\s*"([^"]+)"/)?.[1];
+    if (!title || !description) continue;
+    const imageKey = block.match(/heroImage: IMAGES\.(\w+)/)?.[1];
     routes.push({
-      path: `/treatment/${match[1]}`,
-      title: match[3],
-      description: match[4],
-      ogImage: images[match[2]] || DEFAULT_OG_IMAGE_PATH,
+      path: `/treatment/${slug}`,
+      title,
+      description,
+      ogImage: (imageKey && images[imageKey]) || DEFAULT_OG_IMAGE_PATH,
     });
   }
 
@@ -151,7 +158,7 @@ const CLINIC_ROUTES = [
     path: "/clinic/nanjing",
     title: "南京旗艦院所｜蘋果樹醫美",
     description:
-      "台北市松山區南京東路三段309號3樓，電話 (02) 2716-3535。週一至週五 12:00-21:00、週六 10:00-18:00、週日休診。",
+      "台北市松山區南京東路三段309號3樓，電話 (02) 2716-3535。週二至週五 12:00-21:00、週六 10:00-18:00、週日與週一休診。",
     ogImage: DEFAULT_OG_IMAGE_PATH,
   },
   {
