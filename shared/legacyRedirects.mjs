@@ -8,6 +8,9 @@
  */
 
 export const EXACT_REDIRECTS = [
+  // Old WordPress location pages. /about/ itself stays the current about page.
+  ["/about/location_sanxia", "/clinic/beida/"],
+  ["/about/location_nanjing", "/clinic/nanjing/"],
   ["/service/micro/1920", "/treatment/ulthera-2/"],
   ["/service/8704", "/treatment/liftera-v/"],
   ["/applenews/6318", "/treatment/haifu-ultrasound/"],

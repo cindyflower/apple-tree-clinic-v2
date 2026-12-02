@@ -3,6 +3,10 @@
 # Cloudflare Pages cannot send 410; unmatched legacy URLs are a real 404.
 # Do not add `/* /index.html 200` — that turns unknown URLs into the homepage.
 
+/about/location_sanxia /clinic/beida/ 301
+/about/location_sanxia/ /clinic/beida/ 301
+/about/location_nanjing /clinic/nanjing/ 301
+/about/location_nanjing/ /clinic/nanjing/ 301
 /service/micro/1920 /treatment/ulthera-2/ 301
 /service/micro/1920/ /treatment/ulthera-2/ 301
 /service/8704 /treatment/liftera-v/ 301

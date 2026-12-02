@@ -25,8 +25,18 @@ const data = await loadSiteData(ROOT);
 const seen = new Set();
 const routes = [];
 
-function addRoute(route) {
-  if (!route?.path || seen.has(route.path)) return;
+function addRoute(route, override = false) {
+  if (!route?.path) return;
+  if (seen.has(route.path)) {
+    if (!override) return;
+    const index = routes.findIndex((item) => item.path === route.path);
+    routes[index] = {
+      ...routes[index],
+      ...route,
+      ogImage: route.ogImage || routes[index].ogImage || DEFAULT_OG_IMAGE_PATH,
+    };
+    return;
+  }
   seen.add(route.path);
   routes.push({
     ...route,
@@ -36,12 +46,15 @@ function addRoute(route) {
 
 for (const route of listPrerenderRoutes(ROOT, config)) addRoute(route);
 for (const treatment of data.TREATMENT_DETAILS) {
-  addRoute({
-    path: `/treatment/${treatment.slug}`,
-    title: treatment.metaTitle,
-    description: treatment.metaDescription,
-    ogImage: treatment.heroImage,
-  });
+  addRoute(
+    {
+      path: `/treatment/${treatment.slug}`,
+      title: treatment.metaTitle,
+      description: treatment.metaDescription,
+      ogImage: treatment.heroImage,
+    },
+    true
+  );
 }
 for (const story of data.CASE_DETAILS) {
   addRoute({
@@ -63,13 +76,22 @@ for (const doctor of data.DOCTORS) {
   });
 }
 
+function jsonLdPayload(json) {
+  const payload = JSON.stringify(json).replace(/</g, "\\u003c");
+  JSON.parse(payload);
+  if (payload.includes("</")) {
+    throw new Error("JSON-LD contains a raw closing tag");
+  }
+  return payload;
+}
+
 function upsertJsonLd(html, json) {
   const without = html.replace(
     /<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g,
     ""
   );
   if (!json) return without;
-  const tag = `    <script type="application/ld+json">${JSON.stringify(json)}</script>\n`;
+  const tag = `    <script type="application/ld+json">${jsonLdPayload(json)}</script>\n`;
   return without.replace("</head>", `${tag}  </head>`);
 }
 
@@ -124,4 +146,37 @@ const notFound = `<!doctype html>
 `;
 fs.writeFileSync(path.join(OUT, "404.html"), notFound);
 
-console.log(`Prerendered ${written} routes with visible text under dist/public/ (${config.siteBase}/)`);
+let jsonLdPages = 0;
+function walkHtml(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkHtml(full);
+      continue;
+    }
+    if (entry.name !== "index.html") continue;
+    const html = fs.readFileSync(full, "utf8");
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    if (blocks.length === 0) {
+      throw new Error(`Missing JSON-LD: ${full}`);
+    }
+    for (const block of blocks) {
+      JSON.parse(block[1]);
+      if (block[1].includes("</")) {
+        throw new Error(`JSON-LD contains a raw closing tag: ${full}`);
+      }
+    }
+    jsonLdPages += 1;
+  }
+}
+walkHtml(OUT);
+
+const picoHtml = fs.readFileSync(path.join(OUT, "treatment/picosure-755/index.html"), "utf8");
+const picoTitle = picoHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+if (!picoTitle.includes("PicoSure") || picoTitle.includes("Z音波")) {
+  throw new Error(`PicoSure title is wrong: ${picoTitle}`);
+}
+
+console.log(
+  `Prerendered ${written} routes with visible text under dist/public/ (${config.siteBase}/); JSON-LD parsed on ${jsonLdPages} pages`
+);

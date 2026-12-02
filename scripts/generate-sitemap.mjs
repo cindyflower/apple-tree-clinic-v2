@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { absoluteUrl, resolveSiteConfig } from "../shared/siteConfig.mjs";
 import { renderCloudflareRedirects } from "../shared/legacyRedirects.mjs";
+import { listPrerenderRoutes } from "./lib/seoRoutes.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "client/public");
@@ -19,6 +20,7 @@ function readSlugs(file) {
 }
 
 function urlEntry(route, { changefreq, priority, lastmod = today }) {
+  remember(route);
   return `  <url>
     <loc>${absoluteUrl(route, config)}</loc>
     <lastmod>${lastmod}</lastmod>
@@ -30,6 +32,12 @@ function urlEntry(route, { changefreq, priority, lastmod = today }) {
 const treatmentSlugs = readSlugs("client/src/lib/treatmentDetails.ts");
 const caseSlugs = readSlugs("client/src/lib/caseDetails.ts");
 const doctorSlugs = readSlugs("client/src/lib/doctorDetails.ts");
+
+const includedPaths = new Set();
+function remember(route) {
+  const key = !route || route === "/" ? "/" : route.replace(/\/+$/, "");
+  includedPaths.add(key);
+}
 
 const entries = [
   urlEntry("/", { changefreq: "weekly", priority: "1.0" }),
@@ -48,6 +56,13 @@ const entries = [
     urlEntry(`/doctor/${slug}`, { changefreq: "monthly", priority: "0.7", lastmod: "2026-05-21" })
   ),
 ];
+
+for (const route of listPrerenderRoutes(ROOT, config)) {
+  if (route.noindex) continue;
+  const key = route.path === "/" ? "/" : route.path.replace(/\/+$/, "");
+  if (includedPaths.has(key)) continue;
+  entries.push(urlEntry(route.path, { changefreq: "monthly", priority: "0.7" }));
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
