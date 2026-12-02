@@ -14,15 +14,15 @@ export interface HoursSpec {
   closes: string;
 }
 
-/** 南京院。2026-12-02 院方確認與 Google 商家一致：週一至週五 12:00–21:00、週六 10:00–18:00、週日休診。 */
-export const NANJING_HOURS_TEXT = `週一～週五｜12:00-21:00
+/** 南京院。2026-12-02 院方確認：週二至週五 12:00–21:00、週六 10:00–18:00，週日與週一休診。 */
+export const NANJING_HOURS_TEXT = `週二～週五｜12:00-21:00
 週六｜10:00-18:00
-週日｜休診`;
+週日、週一｜休診`;
 
-/** Sunday is omitted: the clinic is closed. Do not add a Sunday range. */
+/** Sunday and Monday are closed, so they are omitted. */
 export const NANJING_HOURS_SPEC: HoursSpec[] = [
   {
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "12:00",
     closes: "21:00",
   },

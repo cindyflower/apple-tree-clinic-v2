@@ -12,15 +12,16 @@ const ctx = { siteBase: "https://www.drappletree.com.tw", basePath: "" };
 
 describe("Nanjing opening hours", () => {
   it("uses the hours the owner confirmed on 2026-12-02", () => {
-    expect(NANJING_HOURS_TEXT).toContain("週一～週五｜12:00-21:00");
+    expect(NANJING_HOURS_TEXT).toContain("週二～週五｜12:00-21:00");
     expect(NANJING_HOURS_TEXT).toContain("週六｜10:00-18:00");
-    expect(NANJING_HOURS_TEXT).toContain("週日｜休診");
-    expect(NANJING_HOURS_TEXT).not.toContain("週日、週一");
+    expect(NANJING_HOURS_TEXT).toContain("週日、週一｜休診");
+    expect(NANJING_HOURS_TEXT).not.toContain("週一～週五");
 
     const days = NANJING_HOURS_SPEC.flatMap((spec) =>
       Array.isArray(spec.dayOfWeek) ? spec.dayOfWeek : [spec.dayOfWeek],
     );
-    expect(days).toContain("Monday");
+    expect(days).toEqual(["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
+    expect(days).not.toContain("Monday");
     expect(days).not.toContain("Sunday");
     expect(NANJING_HOURS_SPEC[0]).toMatchObject({ opens: "12:00", closes: "21:00" });
     expect(NANJING_HOURS_SPEC[1]).toMatchObject({ opens: "10:00", closes: "18:00" });
@@ -39,7 +40,8 @@ describe("Nanjing opening hours", () => {
     const json = JSON.stringify(buildRouteJsonLd("/clinic/nanjing", ctx));
     expect(json).toContain('"opens":"12:00"');
     expect(json).toContain('"closes":"21:00"');
-    expect(json).toContain("Monday");
+    expect(json).toContain("Tuesday");
+    expect(json).not.toContain("Monday");
     expect(json).not.toContain("Sunday");
     expect(json).toContain("南京旗艦院所");
     expect(json).toContain("+886-2-2716-3535");
