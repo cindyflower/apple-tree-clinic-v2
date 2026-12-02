@@ -59,6 +59,17 @@ function nav(config) {
     .join(" · ")}</nav>`;
 }
 
+function clinicDoctorLinks(clinic, data, config) {
+  const doctors = (data.DOCTOR_DETAILS || []).filter((doctor) => doctor.clinicSlug === clinic);
+  if (!doctors.length) return "";
+  return `<h2>醫師</h2><ul>${doctors
+    .map((doctor) => {
+      const label = doctor.alias ? `${doctor.name}（${doctor.alias}）` : doctor.name;
+      return `<li>${link(`/doctor/${doctor.slug}`, label, config)} ${esc(doctor.title)}</li>`;
+    })
+    .join("")}</ul>`;
+}
+
 function clinicBlock(clinic, config) {
   return `<section>
     <h2>${link(`/clinic/${clinic.slug}`, clinic.name, config)}</h2>
@@ -257,10 +268,10 @@ export function renderCrawlerContent(routePath, data, config, root) {
       <p>${link("/clinic/beida", "北大診所・北大醫美", config)}</p></article>`;
   }
   if (route === "/clinic/nanjing") {
-    return `${head}\n<article><h1>${esc(data.NANJING_CLINIC.name)}</h1>${clinicBlock(data.NANJING_CLINIC, config)}</article>`;
+    return `${head}\n<article><h1>${esc(data.NANJING_CLINIC.name)}</h1>${clinicBlock(data.NANJING_CLINIC, config)}${clinicDoctorLinks("nanjing", data, config)}</article>`;
   }
   if (route === "/clinic/beida") {
-    return `${head}\n<article><h1>北大診所・北大醫美</h1>${clinicBlock(data.BEIDA_CLINIC, config)}${clinicBlock(data.BEIDA_AESTHETIC, config)}</article>`;
+    return `${head}\n<article><h1>北大診所・北大醫美</h1>${clinicBlock(data.BEIDA_CLINIC, config)}${clinicBlock(data.BEIDA_AESTHETIC, config)}${clinicDoctorLinks("beida", data, config)}</article>`;
   }
   if (route === "/face-test") {
     const questions = data.QUIZ_QUESTIONS.map(
@@ -287,13 +298,22 @@ export function renderCrawlerContent(routePath, data, config, root) {
     ? data.getDoctorBySlug(route.slice("/doctor/".length))
     : undefined;
   if (doctor) {
+    const specialties = doctor.specialties ?? [];
     return `${head}\n<article>
       <h1>${esc(doctor.name)}</h1>
-      <p>${esc(doctor.title)} ${esc(doctor.subtitle)}</p>
-      <h2>專業經歷</h2>
-      <ul>${doctor.credentials.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
-      <h2>主治項目</h2>
-      <ul>${doctor.specialties.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>
+      <p>${esc(doctor.title)}</p>
+      ${doctor.alias ? `<p>${esc(doctor.alias)}</p>` : ""}
+      ${doctor.subtitle ? `<p>${esc(doctor.subtitle)}</p>` : ""}
+      ${
+        doctor.credentials?.length
+          ? `<h2>專業經歷</h2><ul>${doctor.credentials.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`
+          : ""
+      }
+      ${
+        specialties.length
+          ? `<h2>主治項目</h2><ul>${specialties.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`
+          : ""
+      }
       ${paragraphs(doctor.articleText)}
     </article>`;
   }

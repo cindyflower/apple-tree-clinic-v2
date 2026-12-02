@@ -1,5 +1,5 @@
 export { TREATMENT_DETAILS, getTreatmentBySlug } from "../../client/src/lib/treatmentDetails";
-export { getDoctorBySlug } from "../../client/src/lib/doctorDetails";
+export { DOCTOR_DETAILS, getDoctorBySlug } from "../../client/src/lib/doctorDetails";
 export { CASE_DETAILS, getCaseBySlug } from "../../client/src/lib/caseDetails";
 export {
   BRAND,

@@ -45,10 +45,11 @@ export default function DoctorDetailPage() {
 
   if (!doctor) return <DoctorNotFound />;
 
-  const paragraphs = doctor.articleText
+  const paragraphs = (doctor.articleText ?? "")
     .split("\n")
     .map((p) => p.trim())
     .filter((p) => p.length > 0);
+  const specialties = doctor.specialties ?? [];
 
   return (
     <div className="min-h-screen bg-cream">
@@ -89,7 +90,7 @@ export default function DoctorDetailPage() {
         <div className="relative h-[22rem] sm:h-[28rem] lg:h-[32rem] overflow-hidden bg-leaf-pale/20">
           <img
             src={doctor.image}
-            alt={`${doctor.name} — ${doctor.subtitle}`}
+            alt={doctor.subtitle ? `${doctor.name} — ${doctor.subtitle}` : `${doctor.name} — ${doctor.title}`}
             className="w-full h-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/20 to-transparent" />
@@ -106,7 +107,12 @@ export default function DoctorDetailPage() {
               <h1 className="heading-editorial text-white text-3xl sm:text-4xl lg:text-[2.6rem] mb-2">
                 {doctor.name}
               </h1>
-              <p className="text-[0.95rem] font-body text-white/75">{doctor.subtitle}</p>
+              {doctor.alias ? (
+                <p className="text-[0.95rem] font-body text-white/75">{doctor.alias}</p>
+              ) : null}
+              {doctor.subtitle ? (
+                <p className="text-[0.95rem] font-body text-white/75">{doctor.subtitle}</p>
+              ) : null}
             </motion.div>
           </div>
         </div>
@@ -114,7 +120,7 @@ export default function DoctorDetailPage() {
 
       <section className="py-12 lg:py-16">
         <div className="container max-w-3xl">
-          <div className="grid sm:grid-cols-2 gap-4 mb-10">
+          <div className={`grid gap-4 mb-10 ${specialties.length > 0 ? "sm:grid-cols-2" : ""}`}>
             <div className="glass rounded-[1.2rem] p-5">
               <div className="flex items-center gap-2 mb-3">
                 <Stethoscope size={16} className="text-botanical" />
@@ -129,13 +135,14 @@ export default function DoctorDetailPage() {
                 ))}
               </ul>
             </div>
+            {specialties.length > 0 ? (
             <div className="glass rounded-[1.2rem] p-5">
               <div className="flex items-center gap-2 mb-3">
                 <Award size={16} className="text-champagne" />
                 <h2 className="text-[0.9rem] font-body font-semibold text-ink">主治項目</h2>
               </div>
               <ul className="space-y-2">
-                {doctor.specialties.map((s) => (
+                {specialties.map((s) => (
                   <li key={s} className="flex items-start gap-2 text-[0.85rem] font-body text-ink/60 leading-relaxed">
                     <span className="w-1 h-1 rounded-full bg-champagne/60 shrink-0 mt-2" />
                     {s}
@@ -143,8 +150,10 @@ export default function DoctorDetailPage() {
                 ))}
               </ul>
             </div>
+            ) : null}
           </div>
 
+          {paragraphs.length > 0 ? (
           <article className="prose-editorial space-y-5">
             {paragraphs.map((p, i) => (
               <motion.p
@@ -159,6 +168,7 @@ export default function DoctorDetailPage() {
               </motion.p>
             ))}
           </article>
+          ) : null}
 
           <div className="mt-12 glass-strong rounded-[1.2rem] p-6 lg:p-8 text-center">
             <h3 className="heading-editorial text-ink text-xl mb-2">預約 {doctor.name} 諮詢</h3>
