@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { absoluteUrl, resolveSiteConfig } from "../shared/siteConfig.mjs";
+import { renderCloudflareRedirects } from "../shared/legacyRedirects.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "client/public");
@@ -32,6 +33,9 @@ const doctorSlugs = readSlugs("client/src/lib/doctorDetails.ts");
 
 const entries = [
   urlEntry("/", { changefreq: "weekly", priority: "1.0" }),
+  urlEntry("/clinic", { changefreq: "monthly", priority: "0.8" }),
+  urlEntry("/clinic/nanjing", { changefreq: "monthly", priority: "0.8" }),
+  urlEntry("/clinic/beida", { changefreq: "monthly", priority: "0.8" }),
   urlEntry("/face-test", { changefreq: "monthly", priority: "0.7" }),
   urlEntry("/xuyan-ai", { changefreq: "monthly", priority: "0.7" }),
   ...treatmentSlugs.map((slug) =>
@@ -52,7 +56,11 @@ ${entries.join("\n")}
 `;
 
 const disallowPrefix = config.basePath || "";
-const robots = `User-agent: *
+const robots = `# Search and answer crawlers may read this site.
+# Cloudflare may prepend its own AI Crawl Control block. That block is not in
+# this file and can still return 403 until it is changed in the Cloudflare dashboard.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: ${disallowPrefix}/404
 Disallow: ${disallowPrefix}/face-result
@@ -70,10 +78,38 @@ Disallow: /feed/
 Disallow: /author/
 Disallow: /.env
 
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Applebot
+Allow: /
+
+# Training crawlers that were not asked to be allowed.
+User-agent: CCBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: ${absoluteUrl("/sitemap.xml", config)}
 `;
 
 fs.writeFileSync(path.join(PUBLIC, "sitemap.xml"), sitemap);
 fs.writeFileSync(path.join(PUBLIC, "robots.txt"), robots);
+fs.writeFileSync(path.join(PUBLIC, "_redirects"), renderCloudflareRedirects());
 
-console.log(`Wrote sitemap (${entries.length} URLs) and robots.txt for ${config.siteBase}/`);
+console.log(`Wrote sitemap (${entries.length} URLs), robots.txt, and _redirects for ${config.siteBase}/`);

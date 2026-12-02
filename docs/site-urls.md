@@ -53,7 +53,7 @@ VITE_SITE_URL=https://www.drappletree.com.tw
 # 不要設 GITHUB_PAGES
 ```
 
-再在 Cloudflare 綁定 Custom domain；`client/public/_redirects` 已含 SPA fallback。
+再在 Cloudflare 綁定 Custom domain。`client/public/_redirects` 只放舊網址 301 與找不到頁面的 404，不再把未知網址改寫成首頁。
 
 ## 與 BRAND.website 的差異
 
@@ -93,8 +93,8 @@ pnpm run build:production
 
 | 部署 | 作法 | 深連結狀態碼 |
 |------|------|-------------|
-| **GitHub Pages** | build 後 `scripts/prerender-spa-routes.mjs` 為每個路由產生 `{route}/index.html`（含該頁 SEO meta） | **200** |
-| **GitHub Pages 未收錄路由** | 仍 fallback 至 `404.html`（複製的 index） | 404（已知限制） |
-| **Cloudflare Pages** | `client/public/_redirects` → `/* /index.html 200` | **200** |
+| **GitHub Pages** | build 後 `scripts/prerender-spa-routes.mjs` 為每個路由產生 `{route}/index.html`（含本文與 JSON-LD） | **200** |
+| **GitHub Pages 未收錄路由** | `404.html` 是真正的找不到頁面，不是首頁 | **404** |
+| **Cloudflare Pages** | 已預先產生的路由直接回該頁 HTML。沒有對應的舊網址走 `_redirects` 的 301 或 404。不再把所有網址改寫成首頁 | **200 / 301 / 404** |
 
-Prerender 也讓搜尋引擎在**不執行 JavaScript** 時讀到各頁正確的 title / canonical / og:image。
+目錄網址的 canonical 使用結尾斜線（例如 `/doctor/meng-xiangyue/`），與 Cloudflare 對資料夾的 308 一致。Prerender 把各頁主要文字放進初始 HTML，不執行 JavaScript 也讀得到。

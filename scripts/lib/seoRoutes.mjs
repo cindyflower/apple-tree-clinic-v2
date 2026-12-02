@@ -140,6 +140,29 @@ const HOME_ROUTE = {
   ogImage: DEFAULT_OG_IMAGE_PATH,
 };
 
+const CLINIC_ROUTES = [
+  {
+    path: "/clinic",
+    title: "院所據點｜蘋果樹醫美",
+    description: "南京旗艦院所、三峽北大診所與北大醫美的地址、電話與營業時間。",
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+  },
+  {
+    path: "/clinic/nanjing",
+    title: "南京旗艦院所｜蘋果樹醫美",
+    description:
+      "台北市松山區南京東路三段309號3樓，電話 (02) 2716-3535。週一至週五 12:00-21:00、週六 10:00-18:00、週日休診。",
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+  },
+  {
+    path: "/clinic/beida",
+    title: "北大診所・北大醫美｜蘋果樹醫美",
+    description:
+      "新北市三峽區大德路127號。北大診所電話 (02) 8672-0222，北大醫美電話 (02) 8672-0608。",
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+  },
+];
+
 const STATIC_ROUTES = [
   {
     path: "/face-test",
@@ -169,12 +192,23 @@ const AD_SECTION_ROUTES = [
   { path: "/4r", title: "4R 美學管理｜蘋果樹醫美", description: "了解蘋果樹 4R 美學管理系統。" },
 ].map((route) => ({ ...route, ogImage: DEFAULT_OG_IMAGE_PATH }));
 
+const PRERENDER_ONLY = [
+  {
+    path: "/face-result",
+    title: "臉部測驗結果｜蘋果樹醫美",
+    description: "臉部老化測驗結果頁。",
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+    noindex: true,
+  },
+];
+
 /** @param {string} root @param {ReturnType<typeof resolveSiteConfig>} [config] */
 export function listSeoRoutes(root, config = resolveSiteConfig()) {
   const images = loadImagesMap(root, config.basePath);
 
   return [
     HOME_ROUTE,
+    ...CLINIC_ROUTES,
     ...STATIC_ROUTES,
     ...parseTreatmentRoutes(root, images),
     ...parseCaseRoutes(root, config.basePath),
@@ -187,7 +221,7 @@ export function listSeoRoutes(root, config = resolveSiteConfig()) {
 
 /** All routes that need a static index.html for deep links (SEO + ad section paths). */
 export function listPrerenderRoutes(root, config = resolveSiteConfig()) {
-  return [...listSeoRoutes(root, config), ...AD_SECTION_ROUTES];
+  return [...listSeoRoutes(root, config), ...AD_SECTION_ROUTES, ...PRERENDER_ONLY];
 }
 
 /** @param {string} html @param {{ path: string, title: string, description: string, ogImage: string }} route @param {ReturnType<typeof resolveSiteConfig>} config */
@@ -197,7 +231,7 @@ export function patchHtmlMeta(html, route, config) {
   const title = escapeAttr(route.title);
   const description = escapeAttr(route.description);
 
-  return html
+  let next = html
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(
       /(<meta name="description" content=")[^"]*(")/,
@@ -235,4 +269,13 @@ export function patchHtmlMeta(html, route, config) {
       /(<meta name="twitter:image" content=")[^"]*(")/,
       `$1${ogImage}$2`
     );
+
+  if (route.noindex) {
+    next = next.replace(
+      /(<meta name="robots" content=")[^"]*(")/,
+      `$1noindex, nofollow$2`
+    );
+  }
+
+  return next;
 }

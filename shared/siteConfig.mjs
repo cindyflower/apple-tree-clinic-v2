@@ -30,12 +30,18 @@ export function resolveSiteConfig(env = process.env) {
   return { origin, basePath, siteBase, isPages };
 }
 
-/** @param {string} route @param {ReturnType<typeof resolveSiteConfig>} config */
+/**
+ * Directory routes get a trailing slash so canonicals match the URL Cloudflare
+ * Pages serves (it 308s `/path` to `/path/`). File URLs such as sitemap.xml stay bare.
+ * @param {string} route @param {ReturnType<typeof resolveSiteConfig>} config
+ */
 export function absoluteUrl(route, config) {
   const { siteBase } = config;
   if (route === "/" || route === "") return `${siteBase}/`;
-  const normalized = route.startsWith("/") ? route : `/${route}`;
-  return `${siteBase}${normalized}`;
+  let path = route.startsWith("/") ? route : `/${route}`;
+  path = path.replace(/\/+$/, "");
+  const isFile = /\.[a-z0-9]+$/i.test(path);
+  return `${siteBase}${path}${isFile ? "" : "/"}`;
 }
 
 /** @param {string} assetPath @param {ReturnType<typeof resolveSiteConfig>} config */

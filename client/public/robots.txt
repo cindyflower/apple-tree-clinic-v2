@@ -1,4 +1,8 @@
+# Search and answer crawlers may read this site.
+# Cloudflare may prepend its own AI Crawl Control block. That block is not in
+# this file and can still return 403 until it is changed in the Cloudflare dashboard.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /404
 Disallow: /face-result
@@ -15,5 +19,32 @@ Disallow: /tag/
 Disallow: /feed/
 Disallow: /author/
 Disallow: /.env
+
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Applebot
+Allow: /
+
+# Training crawlers that were not asked to be allowed.
+User-agent: CCBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
 
 Sitemap: https://www.drappletree.com.tw/sitemap.xml
