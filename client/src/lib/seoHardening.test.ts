@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BEIDA_HOURS_TEXT, NANJING_HOURS_SPEC, NANJING_HOURS_TEXT } from "./clinicFacts";
+import { getDoctorBySlug } from "./doctorDetails";
 import { buildRouteJsonLd } from "./structuredData";
 import { absoluteUrl } from "../../../shared/siteConfig.mjs";
 import { resolveLegacyRequest, renderCloudflareRedirects } from "../../../shared/legacyRedirects.mjs";
@@ -86,7 +87,7 @@ describe("legacy WordPress URLs", () => {
       to: "/treatment/picosure-755/",
     });
     expect(resolveLegacyRequest("/doctor_team/doctor_article/8845/")).toMatchObject({
-      to: "/doctors/",
+      to: "/doctor/lin-jinsheng/",
     });
     expect(resolveLegacyRequest("/category/location")).toMatchObject({ to: "/clinic/" });
     expect(resolveLegacyRequest("/onlineconsultation/telemedicine/7551/")).toMatchObject({
@@ -135,6 +136,25 @@ describe("treatment titles and sitemap routes", () => {
       expect(paths).toContain(required);
     }
     expect(paths).not.toContain("/face-result");
+  });
+});
+
+describe("doctor profiles use only the team card", () => {
+  it("points Jason's old article at 林錦生 and assigns clinics only when the card names one", () => {
+    const lin = getDoctorBySlug("lin-jinsheng");
+    expect(lin?.alias).toBe("傑生醫師");
+    expect(lin?.clinicSlug).toBeUndefined();
+    expect(lin?.articleText).toBeUndefined();
+    expect(JSON.stringify(buildRouteJsonLd("/doctor/lin-jinsheng", ctx))).toContain("蘋果樹醫美");
+    expect(JSON.stringify(buildRouteJsonLd("/doctor/lin-jinsheng", ctx))).not.toContain("醫美皮膚專科");
+
+    const jiang = JSON.stringify(buildRouteJsonLd("/doctor/jiang-dexin", ctx));
+    expect(jiang).toContain("北大診所");
+    expect(jiang).toContain("耳鼻喉科專科");
+
+    const li = JSON.stringify(buildRouteJsonLd("/doctor/li-junhao", ctx));
+    expect(li).toContain("南京旗艦院所");
+    expect(li).not.toContain("創辦人");
   });
 });
 

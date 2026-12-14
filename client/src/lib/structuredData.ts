@@ -232,18 +232,33 @@ export function buildRouteJsonLd(routePath: string, ctx: SchemaContext): Json | 
     const doctor = getDoctorBySlug(doctorMatch[1]);
     if (!doctor) return null;
     const id = `${absoluteRoute(route, ctx)}#physician`;
+    const worksFor =
+      doctor.clinicSlug === "nanjing"
+        ? { "@type": "MedicalClinic", "@id": clinicId(NANJING_CLINIC, ctx), name: NANJING_CLINIC.name }
+        : doctor.clinicSlug === "beida"
+          ? { "@type": "MedicalClinic", "@id": clinicId(BEIDA_CLINIC, ctx), name: BEIDA_CLINIC.name }
+          : { "@type": "MedicalOrganization", "@id": orgId(ctx), name: "蘋果樹醫美" };
     return graph([
       organizationNode(ctx),
       {
-        "@type": "Physician",
+        "@type": ["Physician", "Person"],
         "@id": id,
         name: doctor.name,
-        jobTitle: doctor.title,
+        ...(doctor.alias ? { alternateName: doctor.alias } : {}),
+        jobTitle: doctor.subtitle ? [doctor.title, doctor.subtitle] : doctor.title,
         description: doctor.metaDescription,
-        medicalSpecialty: doctor.specialty,
+        ...(doctor.specialty ? { medicalSpecialty: doctor.specialty } : {}),
+        ...(doctor.credentials.length
+          ? {
+              hasCredential: doctor.credentials.map((name) => ({
+                "@type": "EducationalOccupationalCredential",
+                name,
+              })),
+            }
+          : {}),
         url: absoluteRoute(route, ctx),
         image: assetUrl(doctor.image, ctx),
-        worksFor: { "@id": orgId(ctx) },
+        worksFor,
       },
       breadcrumb(
         [

@@ -3,8 +3,7 @@
  * Cloudflare Pages supports 301 and 404 (not 410). Specific rules must stay
  * above the prefix 404s. There is intentionally no SPA rewrite to the homepage.
  *
- * 傑森醫師：站上醫師卡是「林錦生 醫師」，別名「傑生醫師」，沒有個人頁，
- * 所以舊文章導向既有的醫師團隊區，不新增醫師資料。
+ * 傑森／傑生醫師：站上醫師卡是「林錦生 醫師」，別名「傑生醫師」。
  */
 
 export const EXACT_REDIRECTS = [
@@ -16,7 +15,7 @@ export const EXACT_REDIRECTS = [
   ["/applenews/6318", "/treatment/haifu-ultrasound/"],
   ["/applenews/news/15399", "/treatment/z-wave-lifting/"],
   ["/applenews/news/7808", "/treatment/picosure-755/"],
-  ["/doctor_team/doctor_article/8845", "/doctors/"],
+  ["/doctor_team/doctor_article/8845", "/doctor/lin-jinsheng/"],
   ["/category/doctor_team", "/doctors/"],
   ["/category/location", "/clinic/"],
   ["/onlineconsultation/telemedicine/7551", "/clinic/beida/"],

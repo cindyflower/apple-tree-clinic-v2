@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CASE_DETAILS } from "./caseDetails";
+import { DOCTORS } from "./constants";
 import { getDoctorBySlug } from "./doctorDetails";
 import { TREATMENT_DETAILS } from "./treatmentDetails";
 import { UNIQUE_VIDEOS } from "./videoData";
@@ -53,6 +54,20 @@ describe("site internal links", () => {
   it("all doctor slugs resolve", () => {
     for (const slug of DOCTOR_SLUGS) {
       expect(slug.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("every team-card doctor has a profile built from that card", () => {
+    expect(DOCTORS.length).toBeGreaterThan(1);
+    for (const doctor of DOCTORS) {
+      expect(doctor.slug, doctor.name).toBeTruthy();
+      const detail = getDoctorBySlug(doctor.slug!);
+      expect(detail?.name).toBe(doctor.name);
+      if (doctor.slug === "meng-xiangyue") return;
+      expect(detail?.title).toBe(doctor.title);
+      expect(detail?.credentials).toEqual(doctor.credentials);
+      expect(detail?.alias).toBe(doctor.alias);
+      expect(detail?.subtitle).toBe(doctor.subtitle);
     }
   });
 
