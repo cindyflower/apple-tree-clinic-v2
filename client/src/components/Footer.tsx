@@ -25,7 +25,7 @@ const FOOTER_NAV = [
 const POPULAR_TREATMENTS = [
   { name: "皮秒蜂巢雷射", href: "/treatment/picosure-755" },
   { name: "音波拉提", href: "/treatment/ultrasound-lifting" },
-  { name: "海芙電音波", href: "/treatment/thermage-flx" },
+  { name: "電波拉提", href: "/treatment/thermage-flx" },
   { name: "玻尿酸微整", href: "/treatment/hyaluronic-acid" },
   { name: "肉毒桿菌", href: "/treatment/botox" },
   { name: "膠原再生", href: "/treatment/aesthefill" },
