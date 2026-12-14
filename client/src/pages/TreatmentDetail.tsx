@@ -59,6 +59,10 @@ export default function TreatmentDetailPage() {
 
   if (!treatment) return <TreatmentNotFound />;
 
+  // These two pages avoid result statistics and promotional wording in the shared spec row.
+  const neutralAd = treatment.slug === "picosure-755" || treatment.slug === "thermage-flx";
+  const shortTitle = treatment.title.split("・")[0].split("\n")[0];
+
   // Schema.org structured data
   const isSurgical = treatment.category === '整型外科';
 
@@ -163,7 +167,15 @@ export default function TreatmentDetailPage() {
             <SpecBadge icon={<Clock size={14} />} label="療程時間" value={treatment.duration} />
             <SpecBadge icon={<Calendar size={14} />} label="建議次數" value={treatment.sessions.split("，")[0]} />
             <SpecBadge icon={<Shield size={14} />} label="恢復期" value={treatment.recovery.split("，")[0]} />
-            <SpecBadge icon={<Star size={14} />} label="滿意度" value={treatment.satisfaction.split("表示")[0].replace("客戶", "").trim()} />
+            <SpecBadge
+              icon={<Star size={14} />}
+              label={neutralAd ? "結果" : "滿意度"}
+              value={
+                neutralAd
+                  ? "因人而異"
+                  : treatment.satisfaction.split("表示")[0].replace("客戶", "").trim()
+              }
+            />
           </div>
         </div>
       </section>
@@ -337,14 +349,16 @@ export default function TreatmentDetailPage() {
                   <SpecRow icon={<Clock size={15} />} label="單次療程時間" value={treatment.duration} />
                   <SpecRow icon={<Calendar size={15} />} label="建議療程次數" value={treatment.sessions} />
                   <SpecRow icon={<Shield size={15} />} label="恢復期" value={treatment.recovery} />
-                  <SpecRow icon={<DollarSign size={15} />} label="費用區間" value={treatment.priceRange} highlight />
-                  <SpecRow icon={<Star size={15} />} label="客戶滿意度" value={treatment.satisfaction} />
+                  <SpecRow icon={<DollarSign size={15} />} label={neutralAd ? "費用說明" : "費用區間"} value={treatment.priceRange} highlight />
+                  <SpecRow icon={<Star size={15} />} label={neutralAd ? "結果說明" : "客戶滿意度"} value={treatment.satisfaction} />
                 </tbody>
               </table>
             </div>
 
             <p className="text-[0.7rem] font-body text-ink/30 mt-3 text-center">
-              ＊實際費用依個人膚況與治療方案而定，歡迎預約免費諮詢評估
+              {neutralAd
+                ? "實際處置與費用以醫師當面評估為準。個人結果不同。"
+                : "＊實際費用依個人膚況與治療方案而定，歡迎預約免費諮詢評估"}
             </p>
           </motion.section>
 
@@ -428,7 +442,9 @@ export default function TreatmentDetailPage() {
                 準備好開始了嗎？
               </h2>
               <p className="text-[0.85rem] font-body font-light text-white/50 mb-6 max-w-md mx-auto leading-[1.9]">
-                預約免費諮詢，由專業醫師為您量身評估最適合的{treatment.title.split("・")[0].split("\n")[0]}方案。
+                {neutralAd
+                  ? `先由醫師評估是否適合${shortTitle}，再說明可能的副作用與恢復。`
+                  : `預約免費諮詢，由專業醫師為您量身評估最適合的${shortTitle}方案。`}
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a

@@ -154,6 +154,12 @@ function treatmentPage(treatment, config) {
       (item) => `<article><h3>${esc(item.question)}</h3>${paragraphs(item.answer)}</article>`
     )
     .join("\n");
+  const neutralAd = treatment.slug === "picosure-755" || treatment.slug === "thermage-flx";
+  const priceLabel = neutralAd ? "費用說明" : "費用區間";
+  const resultLabel = neutralAd ? "結果說明" : "客戶滿意度";
+  const footnote = neutralAd
+    ? "實際處置與費用以醫師當面評估為準。個人結果不同。"
+    : "實際費用依個人膚況與治療方案而定，歡迎預約免費諮詢評估";
   return `<article>
     <h1>${esc(treatment.title)}</h1>
     <p>${esc(treatment.subtitle)}</p>
@@ -171,10 +177,10 @@ function treatmentPage(treatment, config) {
       <li>單次療程時間：${esc(treatment.duration)}</li>
       <li>建議療程次數：${esc(treatment.sessions)}</li>
       <li>恢復期：${esc(treatment.recovery)}</li>
-      <li>費用區間：${esc(treatment.priceRange)}</li>
-      <li>客戶滿意度：${esc(treatment.satisfaction)}</li>
+      <li>${priceLabel}：${esc(treatment.priceRange)}</li>
+      <li>${resultLabel}：${esc(treatment.satisfaction)}</li>
     </ul>
-    <p>實際費用依個人膚況與治療方案而定，歡迎預約免費諮詢評估</p>
+    <p>${esc(footnote)}</p>
     <h2>術後注意事項</h2>
     <ul>${aftercare}</ul>
     <h2>常見問題</h2>

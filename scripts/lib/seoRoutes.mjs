@@ -277,6 +277,13 @@ export function patchHtmlMeta(html, route, config) {
       `$1${ogImage}$2`
     );
 
+  if (route.keywords) {
+    next = next.replace(
+      /(<meta name="keywords" content=")[^"]*(")/,
+      `$1${escapeAttr(route.keywords)}$2`
+    );
+  }
+
   if (route.noindex) {
     next = next.replace(
       /(<meta name="robots" content=")[^"]*(")/,

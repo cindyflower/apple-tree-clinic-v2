@@ -388,7 +388,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     highlight: "蘋果樹引進多款原廠認證雷射與音波設備，涵蓋皮秒、電波、音波等主流技術",
     items: [
       { name: "PicoSure 755 皮秒蜂巢雷射", subtitle: "24h亮白・膠原新生", description: "755nm 蜂巢透鏡技術，比傳統雷射快 1000 倍，精準擊碎色素顆粒，有效改善斑點、痘疤與毛孔粗大。恢復期僅 1-3 天。", features: ["24h亮白有感", "改善痘疤凹洞", "縮小毛孔", "膠原蛋白新生"], image: IMAGES.treatmentPicosure },
-      { name: "海芙電波", subtitle: "深層緊緻・膠原重組", description: "革命性單極電波技術，深層加熱刺激膠原蛋白增生重組，達到緊緻拉提效果。", features: ["深層緊緻拉提", "膠原增生重組", "改善法令紋", "V臉塑形"], image: IMAGES.treatmentHaifu },
+      { name: "Volnewmer 海芙電音波", subtitle: "單極電波", description: "單極電波儀器。是否適合、治療範圍與發數由醫師評估，個人結果不同。", features: ["單極電波", "醫師評估後施作", "依部位規劃發數", "可能有熱感與泛紅"], image: IMAGES.treatmentHaifu },
       { name: "Z音波拉提", subtitle: "SMAS筋膜層拉提", description: "新一代聚焦式超音波技術，精準作用於 SMAS 筋膜層。", features: ["SMAS筋膜層作用", "非侵入式拉提", "維持度佳", "舒適度提升"], image: IMAGES.treatmentZwave },
       { name: "索夫波", description: "新一代柱狀聚焦超音波，3D 立體加熱技術，舒適度更高。", features: ["3D立體加熱", "舒適度高", "緊緻拉提", "無恢復期"], image: treatmentImg("索夫波") },
       { name: "美國極線音波2.0", subtitle: "Ulthera 2.0・SMAS筋膜拉提", description: "高強度聚焦超音波（HIFU）將能量精準傳遞至 SMAS 筋膜層，刺激膠原蛋白新生與筋膜收縮，達到自然緊緻拉提。", features: ["SMAS筋膜拉提", "非侵入無傷口", "膠原新生", "恢復期短"], image: treatmentImg("美國極線音波2.0") },

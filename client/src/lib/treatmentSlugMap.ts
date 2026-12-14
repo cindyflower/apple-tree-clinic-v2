@@ -12,6 +12,8 @@ const TREATMENT_SLUG_MAP: Record<string, string> = {
   "PicoSure 755 皮秒蜂巢雷射": "picosure-755",
   "皮秒蜂巢雷射": "picosure-755",
   "海芙電波": "thermage-flx",
+  "Volnewmer 海芙電音波": "thermage-flx",
+  "海芙電音波": "thermage-flx",
   "Z音波拉提": "z-wave-lifting",
   "美國極線音波2.0": "ulthera-2",
   "鳳凰電波": "thermage-phoenix",
