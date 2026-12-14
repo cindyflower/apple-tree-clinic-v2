@@ -17,7 +17,10 @@
  *   data-track-treatment="海芙音波"
  *   data-track-section="Hero"
  *   data-track-clinic="南京旗艦"
- *   data-track-button="南京旗艦｜LINE 預約｜Navbar"  ← GTM 用來區分按鈕
+ *   data-track-button="南京旗艦｜LINE 預約｜Navbar"  ← 既有 GA 按鈕標籤
+ *
+ * click_line 送出前會依 LINE 網址在 button_text 前加上 GTM 已設定的院區字樣
+ *（金蘋果南京｜／綠蘋果北大｜），原本的標籤維持不變。
  */
 
 import { useEffect } from 'react';
@@ -71,7 +74,10 @@ export function useGlobalTracking(): void {
       if (href.includes('line.me') || href.includes('lin.ee')) {
         const clinic = clinicLocation || getClinicFromLineUrl(href);
         const pageContext = getPageContextLabel();
-        const buttonText = resolveLineButtonText(anchor, visibleText, sectionName, clinic, pageContext);
+        const buttonText = prefixLineButtonTextForGtm(
+          resolveLineButtonText(anchor, visibleText, sectionName, clinic, pageContext),
+          href,
+        );
         trackClickLine({ section_name: sectionName, clinic_location: clinic, button_text: buttonText });
         return;
       }
@@ -190,6 +196,32 @@ function getClinicFromPhone(tel: string): string {
   if (tel.includes('86720222')) return '北大診所';
   if (tel.includes('86720608')) return '北大醫美';
   return '未指定';
+}
+
+/** GTM Google Ads LINE triggers match button_text that contains these tokens. */
+const NANJING_GTM_PREFIX = "金蘋果南京｜";
+const BEIDA_GTM_PREFIX = "綠蘋果北大｜";
+
+/**
+ * Prepend the GTM clinic token for a Nanjing or Beida LINE URL.
+ * Leaves the existing button_text unchanged, and does nothing when the token
+ * is already present or the URL is not one of the four known LINE ids.
+ */
+export function prefixLineButtonTextForGtm(buttonText: string, href: string): string {
+  const prefix = gtmClinicPrefixFromLineUrl(href);
+  if (!prefix) return buttonText;
+  const clinicToken = prefix.slice(0, -1);
+  if (buttonText.includes(clinicToken)) return buttonText;
+  return `${prefix}${buttonText}`;
+}
+
+function gtmClinicPrefixFromLineUrl(url: string): string {
+  const u = url.toLowerCase();
+  // Nanjing: page.line.me/871wnsdk, lin.ee/vvMGVlN
+  if (u.includes("871wnsdk") || u.includes("vvmgvln")) return NANJING_GTM_PREFIX;
+  // Beida: page.line.me/274dtgel, lin.ee/aNqmtP7
+  if (u.includes("274dtgel") || u.includes("anqmtp7")) return BEIDA_GTM_PREFIX;
+  return "";
 }
 
 /** Determine clinic from Nanjing / Beida LINE URL (mirrors phone tracking). */
