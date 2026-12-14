@@ -8,11 +8,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { useLocation } from "wouter";
 import { BRAND, NAV_ITEMS } from "@/lib/constants";
+import { navbarLineCopy } from "@/lib/clinicLine";
+import { usePageLineUrl } from "@/hooks/useClinicLine";
 import { withBase, isHomePath } from "@/lib/basePath";
 import { navigateToHomeSection, scrollToHashWithRetry } from "@/lib/scrollToHash";
 
 export default function Navbar() {
   const [location, navigate] = useLocation();
+  const { clinic, lineUrl } = usePageLineUrl(BRAND.lineUrl);
+  const lineCopy = navbarLineCopy(clinic);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const isHome = location === "/" || location === "";
@@ -145,17 +149,17 @@ export default function Navbar() {
               <span className="hidden xl:inline">{BRAND.phone}</span>
             </a>
             <a
-              href={BRAND.lineUrl}
+              href={lineUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-track-clinic="南京旗艦"
+              data-track-clinic={lineCopy.trackClinic}
               data-track-section="Navbar"
-              data-track-button="南京旗艦｜LINE 預約｜Navbar"
-              aria-label="南京旗艦 LINE 預約"
+              data-track-button={lineCopy.trackButton}
+              aria-label={lineCopy.ariaLabel}
               className="flex items-center gap-1.5 px-5 py-2 text-[0.85rem] font-body font-medium text-cream bg-botanical rounded-full hover:bg-botanical-light transition-all duration-300 shadow-sm"
             >
               <MessageCircle size={14} />
-              南京 LINE
+              {lineCopy.label}
             </a>
           </div>
 
@@ -238,17 +242,17 @@ export default function Navbar() {
                     {BRAND.phone}
                   </a>
                   <a
-                    href={BRAND.lineUrl}
+                    href={lineUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-track-clinic="南京旗艦"
+                    data-track-clinic={lineCopy.trackClinic}
                     data-track-section="Navbar"
-                    data-track-button="南京旗艦｜LINE 立即預約｜Navbar手機"
-                    aria-label="南京旗艦 LINE 立即預約"
+                    data-track-button={lineCopy.mobileTrackButton}
+                    aria-label={lineCopy.mobileAriaLabel}
                     className="flex items-center justify-center gap-2 w-full py-3 text-[0.85rem] font-body font-medium text-cream bg-botanical rounded-full hover:bg-botanical-light transition-colors"
                   >
                     <MessageCircle size={16} />
-                    南京 LINE 立即預約
+                    {lineCopy.mobileLabel}
                   </a>
                 </div>
               </div>

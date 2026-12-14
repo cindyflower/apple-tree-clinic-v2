@@ -7,14 +7,18 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, MessageCircle, ArrowUp } from "lucide-react";
 import { BRAND, LINE_BY_APPLE } from "@/lib/constants";
-
-const BEIDA_LINE_LABEL = "北大Line 諮詢";
+import { floatingLineCopy, shouldShowFloatingLine } from "@/lib/clinicLine";
+import { usePageLineUrl } from "@/hooks/useClinicLine";
 
 export default function FloatingCTA() {
-  const [show, setShow] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+  const { clinic, lineUrl } = usePageLineUrl(LINE_BY_APPLE.beida.lineUrl);
+  const lineCopy = floatingLineCopy(clinic);
+  const show = shouldShowFloatingLine(clinic, scrollY);
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 400);
+    const onScroll = () => setScrollY(window.scrollY);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -29,7 +33,7 @@ export default function FloatingCTA() {
             animate={{ y: 0 }}
             exit={{ y: 100 }}
             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-            className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/90 backdrop-blur-xl border-t border-botanical/10 px-4 py-3"
+            className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cream/90 backdrop-blur-xl border-t border-botanical/10 pl-4 pr-20 py-3"
             style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
           >
             <div className="flex items-center gap-2">
@@ -41,17 +45,17 @@ export default function FloatingCTA() {
                 電話預約
               </a>
               <a
-                href={LINE_BY_APPLE.beida.lineUrl}
+                href={lineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 flex items-center justify-center gap-2 py-2.5 text-[0.8rem] font-body font-medium text-cream bg-[#06C755] rounded-full hover:bg-[#05b34d] transition-colors"
-                aria-label={BEIDA_LINE_LABEL}
-                data-track-clinic="北大"
+                aria-label={lineCopy.label}
+                data-track-clinic={lineCopy.trackClinic}
                 data-track-section="FloatingCTA"
-                data-track-button="北大｜LINE 諮詢｜FloatingCTA手機"
+                data-track-button={`${lineCopy.trackButton}手機`}
               >
                 <MessageCircle size={15} />
-                {BEIDA_LINE_LABEL}
+                {lineCopy.label}
               </a>
             </div>
           </motion.div>
@@ -82,18 +86,18 @@ export default function FloatingCTA() {
               </span>
             </a>
             <a
-              href={LINE_BY_APPLE.beida.lineUrl}
+              href={lineUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative w-12 h-12 flex items-center justify-center rounded-full bg-[#06C755] text-white shadow-lg shadow-[#06C755]/20 hover:scale-110 transition-transform duration-300"
-              aria-label={BEIDA_LINE_LABEL}
-              data-track-clinic="北大"
+              aria-label={lineCopy.label}
+              data-track-clinic={lineCopy.trackClinic}
               data-track-section="FloatingCTA"
-              data-track-button="北大｜LINE 諮詢｜FloatingCTA桌面"
+              data-track-button={`${lineCopy.trackButton}桌面`}
             >
               <MessageCircle size={20} />
               <span className="absolute right-full mr-3 px-3 py-1.5 text-[0.7rem] font-body font-medium text-ink bg-cream rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">
-                {BEIDA_LINE_LABEL}
+                {lineCopy.label}
               </span>
             </a>
           </motion.div>

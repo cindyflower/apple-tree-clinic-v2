@@ -19,6 +19,7 @@ import { goBack } from "@/lib/scrollRestore";
 import { getTreatmentBySlug, type TreatmentDetail as TreatmentDetailType } from "@/lib/treatmentDetails";
 import { getVideosByTreatmentSlug, getCategoryLabel, type VideoItem } from "@/lib/videoData";
 import { BRAND, CASE_STUDIES } from "@/lib/constants";
+import { usePageLineUrl } from "@/hooks/useClinicLine";
 
 function TreatmentNotFound() {
   const [, navigate] = useLocation();
@@ -42,6 +43,7 @@ function TreatmentNotFound() {
 export default function TreatmentDetailPage() {
   const params = useParams<{ slug: string }>();
   const [, navigate] = useLocation();
+  const { lineUrl } = usePageLineUrl(BRAND.lineUrl);
   const treatment = useMemo(() => getTreatmentBySlug(params.slug || ""), [params.slug]);
 
   useScrollRestore({ resetKey: params.slug, hashFallback: false });
@@ -99,7 +101,7 @@ export default function TreatmentDetailPage() {
             <span className="text-[0.85rem] font-heading font-semibold text-ink">{BRAND.name}</span>
           </button>
           <a
-            href={BRAND.lineUrl}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-4 py-1.5 text-[0.9rem] font-body font-medium text-cream bg-botanical rounded-full hover:bg-botanical-light transition-colors"
@@ -372,7 +374,7 @@ export default function TreatmentDetailPage() {
           </motion.section>
 
           {/* Related Videos */}
-          <TreatmentVideos slug={params.slug || ""} />
+          <TreatmentVideos slug={params.slug || ""} lineUrl={lineUrl} />
 
           {/* FAQ */}
           <motion.section
@@ -430,7 +432,7 @@ export default function TreatmentDetailPage() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
-                  href={BRAND.lineUrl}
+                  href={lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-8 py-3.5 text-[0.85rem] font-body font-semibold text-white bg-[#06C755] rounded-full hover:bg-[#05b34d] transition-all duration-300 shadow-lg shadow-[#06C755]/25 w-full sm:w-auto"
@@ -473,7 +475,7 @@ export default function TreatmentDetailPage() {
             電話諮詢
           </a>
           <a
-            href={BRAND.lineUrl}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-1.5 flex-[2] py-2.5 text-[0.85rem] font-body font-semibold text-cream bg-[#06C755] rounded-full"
@@ -580,7 +582,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   );
 }
 
-function TreatmentVideos({ slug }: { slug: string }) {
+function TreatmentVideos({ slug, lineUrl }: { slug: string; lineUrl: string }) {
   const [playingId, setPlayingId] = useStateHook<string | null>(null);
   const videos = getVideosByTreatmentSlug(slug);
   if (videos.length === 0) return null;
@@ -648,7 +650,7 @@ function TreatmentVideos({ slug }: { slug: string }) {
       {/* CTA after videos */}
       <div className="mt-6 text-center">
         <a
-          href={BRAND.lineUrl}
+          href={lineUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 text-[0.8rem] font-body font-medium text-cream bg-botanical rounded-full hover:bg-botanical-dark transition-colors shadow-sm"
