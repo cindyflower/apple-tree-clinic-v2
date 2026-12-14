@@ -15,7 +15,7 @@ const FOOTER_POPULAR_TREATMENT_HREFS = [
   "/treatment/ultrasound-lifting",
   "/treatment/thermage-flx",
   "/treatment/hyaluronic-acid",
-  "/treatment/botox",
+  "/treatment/botulinum",
   "/treatment/aesthefill",
   "/treatment/water-glow",
 ];
@@ -84,7 +84,7 @@ describe("site internal links", () => {
 
   it("toRouterPath uses absolute paths on root deploy for nested routes", () => {
     expect(toRouterPath("/case/eyebag-male")).toBe("~/case/eyebag-male");
-    expect(toRouterPath("/treatment/botox")).toBe("~/treatment/botox");
+    expect(toRouterPath("/treatment/botulinum")).toBe("~/treatment/botulinum");
     expect(toRouterPath("/face-result?primary=type1")).toBe("~/face-result?primary=type1");
   });
 
@@ -113,7 +113,7 @@ describe("internal href patterns", () => {
       "/face-test",
       "/face-result?primary=a",
       "/xuyan-ai",
-      "/treatment/botox",
+      "/treatment/botulinum",
       "/case/double-eyelid",
       "/doctor/meng-xiangyue",
       "/#cases",

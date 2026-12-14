@@ -20,6 +20,8 @@ export const EXACT_REDIRECTS = [
   ["/category/doctor_team", "/doctors/"],
   ["/category/location", "/clinic/"],
   ["/onlineconsultation/telemedicine/7551", "/clinic/beida/"],
+  // Renamed so the landing URL does not contain the prescription brand name.
+  ["/treatment/botox", "/treatment/botulinum/"],
 ];
 
 /** Prefixes and exact zombie paths that have no current page. */

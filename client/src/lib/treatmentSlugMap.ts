@@ -29,7 +29,7 @@ const TREATMENT_SLUG_MAP: Record<string, string> = {
   "AestheFill 艾麗斯": "aesthefill",
   "Ellanse 洢蓮絲": "ellanse",
   "Sculptra 舒顏萃": "sculptra",
-  "肉毒桿菌": "botox",
+  "肉毒桿菌": "botulinum",
   "保提拉肉毒": "letybo",
   "喬雅登玻尿酸": "juvederm",
   "緹奧希玻尿酸": "teoxane",
