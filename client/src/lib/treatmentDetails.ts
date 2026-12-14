@@ -83,7 +83,7 @@ export const TREATMENT_DETAILS: TreatmentDetail[] = [
     duration: "30-45 分鐘",
     sessions: "次數由醫師規劃，間隔因膚況而異",
     recovery: "可能泛紅、腫脹或結痂，上妝時間請依醫囑",
-    priceRange: "本頁不刊登價目。費用依治療範圍與醫師評估而定，諮詢時說明。",
+    priceRange: "費用依醫師評估之部位與次數而定，約 NT$8,000–15,000",
     satisfaction: "個人結果不同，須由醫師評估",
     steps: [
       { step: 1, title: "醫師諮詢評估", description: "由醫師看診，詢問病史、用藥、日曬與過去雷射經驗，確認是否適合，再討論範圍與參數。", duration: "15-20 分鐘" },
