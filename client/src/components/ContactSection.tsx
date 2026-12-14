@@ -10,6 +10,7 @@ import { LINE_BY_APPLE, LOCATIONS } from "@/lib/constants";
 import { MapView } from "@/components/Map";
 import { toast } from "sonner";
 import { trackClickLine, trackFormSubmit, trackLeadCompleted } from "@/lib/analytics";
+import { prefixLineButtonTextForGtm } from "@/hooks/useGlobalTracking";
 import { resolveLineForBranch } from "@/lib/lineBooking";
 
 export default function ContactSection() {
@@ -40,7 +41,7 @@ export default function ContactSection() {
     trackClickLine({
       section_name: "聯絡預約表單",
       clinic_location: branch,
-      button_text: "開啟專屬 LINE",
+      button_text: prefixLineButtonTextForGtm("開啟專屬 LINE", branchLine.lineUrl),
     });
     trackLeadCompleted({ clinic_location: branch });
     window.open(branchLine.lineUrl, "_blank", "noopener,noreferrer");

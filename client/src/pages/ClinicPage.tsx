@@ -1,8 +1,10 @@
+import FloatingCTA from "@/components/FloatingCTA";
 import { InternalLink } from "@/components/InternalLink";
+import Navbar from "@/components/Navbar";
 import { JsonLd } from "@/components/SchemaOrg";
 import { useSEO } from "@/hooks/useSEO";
 import { BEIDA_AESTHETIC, BEIDA_CLINIC, NANJING_CLINIC, type ClinicFact } from "@/lib/clinicFacts";
-import { BRAND, LINE_BY_APPLE } from "@/lib/constants";
+import { LINE_BY_APPLE } from "@/lib/constants";
 import { ArrowLeft, Clock, MapPin, Phone } from "lucide-react";
 import { useParams } from "wouter";
 
@@ -69,17 +71,18 @@ export default function ClinicPage() {
 
   return (
     <div className="min-h-screen bg-cream">
+      <Navbar />
+      <div className="pt-16 lg:pt-20">
       <JsonLd path={path} />
       <div className="py-4 border-b border-botanical/8">
-        <div className="container flex items-center justify-between">
+        <div className="container">
           <InternalLink href="/#locations" className="inline-flex items-center gap-2 text-[0.8rem] font-body text-ink/60">
             <ArrowLeft size={16} />
             返回據點
           </InternalLink>
-          <span className="text-[0.85rem] font-heading font-semibold text-ink">{BRAND.name}</span>
         </div>
       </div>
-      <main className="container py-12 max-w-3xl">
+      <main className="container max-w-3xl pt-12 pb-28 lg:pb-16">
         {!slug ? (
           <>
             <h1 className="heading-editorial text-ink text-3xl mb-3">院所據點</h1>
@@ -117,6 +120,8 @@ export default function ClinicPage() {
           </>
         )}
       </main>
+      </div>
+      <FloatingCTA />
     </div>
   );
 }

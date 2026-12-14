@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, MessageCircle, Award, Stethoscope } from "lucide-react";
 import { getDoctorBySlug } from "@/lib/doctorDetails";
 import { BRAND } from "@/lib/constants";
+import { usePageLineUrl } from "@/hooks/useClinicLine";
 
 function DoctorNotFound() {
   const [, navigate] = useLocation();
@@ -33,6 +34,7 @@ export default function DoctorDetailPage() {
   const params = useParams<{ slug: string }>();
   const [, navigate] = useLocation();
   const doctor = useMemo(() => getDoctorBySlug(params.slug || ""), [params.slug]);
+  const { lineUrl } = usePageLineUrl(BRAND.lineUrl);
 
   useScrollRestore({ resetKey: params.slug, hashFallback: false });
 
@@ -74,7 +76,7 @@ export default function DoctorDetailPage() {
             <span className="text-[0.85rem] font-heading font-semibold text-ink">{BRAND.name}</span>
           </div>
           <a
-            href={BRAND.lineUrl}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-4 py-1.5 text-[0.9rem] font-body font-medium text-cream bg-botanical rounded-full hover:bg-botanical-light transition-colors"
@@ -166,7 +168,7 @@ export default function DoctorDetailPage() {
               歡迎透過 LINE 官方帳號預約，由專人為您安排合適的諮詢時段。
             </p>
             <a
-              href={BRAND.lineUrl}
+              href={lineUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-3.5 text-[0.95rem] font-body font-medium text-cream bg-botanical rounded-full hover:bg-botanical-light transition-colors"

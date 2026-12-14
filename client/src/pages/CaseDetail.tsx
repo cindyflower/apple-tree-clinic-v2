@@ -20,6 +20,7 @@ import {
 import { getCaseBySlug, CASE_DETAILS, type CaseDetail as CaseDetailType } from "@/lib/caseDetails";
 import { getVideosByTreatmentSlug, getVideosByFrontendCategory, getCategoryLabel, type VideoItem } from "@/lib/videoData";
 import { BRAND } from "@/lib/constants";
+import { usePageLineUrl } from "@/hooks/useClinicLine";
 
 function CaseNotFound() {
   const [, navigate] = useLocation();
@@ -44,6 +45,7 @@ export default function CaseDetailPage() {
   const params = useParams<{ slug: string }>();
   const [, navigate] = useLocation();
   const caseData = useMemo(() => getCaseBySlug(params.slug || ""), [params.slug]);
+  const { lineUrl } = usePageLineUrl(BRAND.lineUrl, caseData);
   const [activeImage, setActiveImage] = useState(0);
   const [imgError, setImgError] = useState<Record<number, boolean>>({});
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
@@ -109,7 +111,7 @@ export default function CaseDetailPage() {
             <span className="text-[0.85rem] font-heading font-semibold text-ink">{BRAND.name}</span>
           </div>
           <a
-            href={BRAND.lineUrl}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-4 py-1.5 text-[0.9rem] font-body font-medium text-cream bg-botanical rounded-full hover:bg-botanical-light transition-colors"
@@ -398,7 +400,7 @@ export default function CaseDetailPage() {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a
-                  href={BRAND.lineUrl}
+                  href={lineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 px-8 py-3.5 text-[0.85rem] font-body font-semibold text-white bg-[#06C755] rounded-full hover:bg-[#05b34d] transition-all duration-300 shadow-lg shadow-[#06C755]/25 w-full sm:w-auto"
@@ -441,7 +443,7 @@ export default function CaseDetailPage() {
             電話諮詢
           </a>
           <a
-            href={BRAND.lineUrl}
+            href={lineUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-1.5 flex-[2] py-2.5 text-[0.85rem] font-body font-semibold text-cream bg-[#06C755] rounded-full"
