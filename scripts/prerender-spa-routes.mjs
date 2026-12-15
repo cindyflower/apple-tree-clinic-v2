@@ -46,12 +46,16 @@ function addRoute(route, override = false) {
 
 for (const route of listPrerenderRoutes(ROOT, config)) addRoute(route);
 for (const treatment of data.TREATMENT_DETAILS) {
+  const neutralAd = treatment.slug === "picosure-755" || treatment.slug === "thermage-flx";
   addRoute(
     {
       path: `/treatment/${treatment.slug}`,
       title: treatment.metaTitle,
       description: treatment.metaDescription,
       ogImage: treatment.heroImage,
+      ...(neutralAd && treatment.keywords?.length
+        ? { keywords: treatment.keywords.join(", ") }
+        : {}),
     },
     true
   );
