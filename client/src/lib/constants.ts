@@ -324,7 +324,7 @@ export const FEATURED_SERVICES = [
   },
   {
     id: "botox",
-    slug: "botox",
+    slug: "botulinum",
     category: "微整注射",
     title: "肉毒桿菌\n除皺瘦臉",
     shortTitle: "肉毒桿菌",

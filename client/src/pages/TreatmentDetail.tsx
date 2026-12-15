@@ -582,6 +582,12 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   );
 }
 
+/** This landing page cannot show the prescription brand. Other pages keep their titles. */
+function pageVisibleText(slug: string, text: string) {
+  if (slug !== "botulinum") return text;
+  return text.replace(/botox/gi, "肉毒桿菌素");
+}
+
 function TreatmentVideos({ slug, lineUrl }: { slug: string; lineUrl: string }) {
   const [playingId, setPlayingId] = useStateHook<string | null>(null);
   const videos = getVideosByTreatmentSlug(slug);
@@ -609,7 +615,7 @@ function TreatmentVideos({ slug, lineUrl }: { slug: string; lineUrl: string }) {
               <div className="relative aspect-video">
                 <iframe
                   src={`${video.embedUrl}?autoplay=1&rel=0`}
-                  title={video.title}
+                  title={pageVisibleText(slug, video.title)}
                   className="w-full h-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -622,7 +628,7 @@ function TreatmentVideos({ slug, lineUrl }: { slug: string; lineUrl: string }) {
               >
                 <img
                   src={video.thumbnail}
-                  alt={video.title}
+                  alt={pageVisibleText(slug, video.title)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
@@ -635,13 +641,13 @@ function TreatmentVideos({ slug, lineUrl }: { slug: string; lineUrl: string }) {
             )}
             <div className="p-3">
               <h3 className="text-[0.85rem] font-heading font-medium text-ink leading-tight line-clamp-2 mb-1">
-                {video.title}
+                {pageVisibleText(slug, video.title)}
               </h3>
               <p className="text-[0.62rem] font-body text-ink/30 mb-2">
                 {video.frontendCategories.slice(0, 2).map(c => getCategoryLabel(c)).join(" / ")}
               </p>
               <p className="text-[0.68rem] font-body font-light text-ink/40 line-clamp-2 leading-[1.6]">
-                {video.description}
+                {pageVisibleText(slug, video.description)}
               </p>
             </div>
           </div>

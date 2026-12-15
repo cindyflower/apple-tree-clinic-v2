@@ -207,7 +207,7 @@ export const TREATMENT_DETAILS: TreatmentDetail[] = [
   },
 
   // ═══════════════════════════════════════════
-  // 2. 微整注射 — botox, hyaluronic-acid, collagen-regeneration (原精雕微整已併入)
+  // 2. 微整注射 — botulinum, hyaluronic-acid, collagen-regeneration (原精雕微整已併入)
   //    新增: ultrasound-lifting, ellanse
   // ═══════════════════════════════════════════
   {
@@ -351,7 +351,7 @@ export const TREATMENT_DETAILS: TreatmentDetail[] = [
   },
 
   {
-    slug: "botox",
+    slug: "botulinum",
     title: "肉毒桿菌素注射",
     subtitle: "精準除皺・瘦臉塑形・自然不僵硬",
     category: "微整注射",

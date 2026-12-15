@@ -25,6 +25,8 @@
 /category/location/ /clinic/ 301
 /onlineconsultation/telemedicine/7551 /clinic/beida/ 301
 /onlineconsultation/telemedicine/7551/ /clinic/beida/ 301
+/treatment/botox /treatment/botulinum/ 301
+/treatment/botox/ /treatment/botulinum/ 301
 
 /applenews /404.html 404
 /applenews/* /404.html 404

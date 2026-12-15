@@ -46,7 +46,7 @@ describe("clinicKeyFromPath", () => {
     expect(clinicKeyFromPath("/treatment/nhi-dermatology/")).toBe("beida");
     expect(clinicKeyFromPath("/treatment/pain-management")).toBe("nanjing");
     expect(clinicKeyFromPath("/treatment/picosure-755")).toBeNull();
-    expect(clinicKeyFromPath("/treatment/botox")).toBeNull();
+    expect(clinicKeyFromPath("/treatment/botulinum")).toBeNull();
   });
 
   it("maps a doctor page only when the published title names exactly one clinic", () => {

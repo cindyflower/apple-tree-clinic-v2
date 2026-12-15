@@ -108,6 +108,18 @@ describe("legacy WordPress URLs", () => {
       to: "/clinic/nanjing/",
     });
     expect(resolveLegacyRequest("/about")).toBeNull();
+    expect(resolveLegacyRequest("/treatment/botox")).toEqual({
+      type: "redirect",
+      status: 301,
+      to: "/treatment/botulinum/",
+    });
+    expect(resolveLegacyRequest("/treatment/botox/")).toEqual({
+      type: "redirect",
+      status: 301,
+      to: "/treatment/botulinum/",
+    });
+    expect(resolveLegacyRequest("/treatment/botulinum")).toBeNull();
+    expect(resolveLegacyRequest("/treatment/botulinum/")).toBeNull();
   });
 
   it("does not rewrite every URL to the homepage", () => {
